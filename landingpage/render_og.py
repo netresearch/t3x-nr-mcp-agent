@@ -58,7 +58,8 @@ _FONTCONFIG.write_text(
 )
 os.environ["FONTCONFIG_FILE"] = str(_FONTCONFIG)
 
-import cairosvg  # noqa: E402  (fontconfig reads FONTCONFIG_FILE when cairo loads)
+# Imported after FONTCONFIG_FILE is set: fontconfig reads it when cairo loads.
+import cairosvg
 
 SUBTITLE = {
     "en": "Alpha — reads by default, asks before it writes",
