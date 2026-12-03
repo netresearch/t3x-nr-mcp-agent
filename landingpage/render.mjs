@@ -489,7 +489,7 @@ await writeFile(resolve(output, '404.html'), notFoundPage(), 'utf8');
 await mkdir(resolve(output, 'assets'), {recursive: true});
 await cp(resolve(here, 'assets'), resolve(output, 'assets'), {recursive: true});
 await mkdir(resolve(output, 'assets/site-shell'), {recursive: true});
-await Promise.all(['site-shell.css', 'site-shell.js', 'theme-bootstrap.js', 'netresearch-symbol-only.svg'].map(
+await Promise.all(['site-shell.css', 'site-shell.js', 'theme-bootstrap.js', 'lufox-symbol-only.svg'].map(
     (file) => cp(resolve(here, 'site-shell', file), resolve(output, 'assets/site-shell', file)),
 ));
 await cp(resolve(root, 'Resources/Public/Icons/Extension.svg'), resolve(output, 'assets/icon.svg'));

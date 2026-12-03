@@ -91,7 +91,7 @@ The operating system controls appearance by default; explicit preferences use
 is stored: no question, answer or page content is saved by these controls.
 The canonical source is copied unchanged into `site-shell/`; the build publishes
 only its runtime CSS, JavaScript and authentic symbol asset. The static gate
-checks that the symbol is unchanged, appears once and links to Netresearch.
+checks that the symbol is unchanged, appears once and links to Lufox.
 
 ## URL regression checks
 

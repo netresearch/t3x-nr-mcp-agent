@@ -56,7 +56,7 @@ for (const [basePath, expected] of [
                 assert.ok(html.includes(`href="${expected}docs/"`));
             }
             const notFound = await readFile(resolve(fixture, '.Build/site/404.html'), 'utf8');
-            const symbol = await readFile(resolve(root, 'landingpage/site-shell/netresearch-symbol-only.svg'));
+            const symbol = await readFile(resolve(root, 'landingpage/site-shell/lufox-symbol-only.svg'));
             assert.deepEqual(verifyNotFoundPage(notFound, symbol, expected), []);
             for (const extra of [
                 "<script src='https://tracker.example/script.js'></script>",

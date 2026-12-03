@@ -4,8 +4,8 @@ import {createHash} from 'node:crypto';
 import {documentElements, isInDocumentHead} from './document-markup.mjs';
 import {checkAccessibility} from './check-accessibility.mjs';
 
-// Unmodified symbol-only asset from Netresearch branding 3.1.0.
-const SYMBOL_SHA256 = 'ca88779a6d008b4606bbe8d45f4640d6967f82b66b302d95b9153dcf2cfb9e29';
+// Unmodified lufox_kopf_schwarz-blau.svg from the Lufox branding skill.
+const SYMBOL_SHA256 = '3cf5a29be124c48b0aea94c7f8f8a3c152063d1afff9b301e518dbc428bf083c';
 const FAMILY_DESTINATIONS = {
     en: ['https://netresearch.github.io/', 'https://netresearch.github.io/projects/', 'https://netresearch.github.io/modularer-ki-stack-page/en/', 'https://netresearch.github.io/claude-code-marketplace/en/', 'https://netresearch.github.io/maint/'],
     de: ['https://netresearch.github.io/de/', 'https://netresearch.github.io/de/projekte/', 'https://netresearch.github.io/modularer-ki-stack-page/', 'https://netresearch.github.io/claude-code-marketplace/de/', 'https://netresearch.github.io/maint/de/'],
@@ -45,17 +45,17 @@ export function verifySiteShell(html, symbol, lang = 'en') {
     const elements = documentElements(html);
     const headers = elements.filter(element => element.name === 'header' && Object.hasOwn(element.attributes, 'data-nr-shell'));
     const logos = elements.filter(element => element.name === 'img'
-        && (element.attributes.src ?? '').endsWith('netresearch-symbol-only.svg'));
+        && (element.attributes.src ?? '').endsWith('lufox-symbol-only.svg'));
     if (headers.length !== 1 || logos.length !== 1 || !isDescendant(logos[0], headers[0])) {
         errors.push('exactly one canonical symbol must appear in the shared header');
     }
     const logo = logos[0];
     const owner = logo?.node.parentNode;
     if (!logo || !isDescendant(logo, headers[0]) || owner?.tagName !== 'a'
-        || !owner.attrs.some(attribute => attribute.name === 'href' && attribute.value === 'https://www.netresearch.de/')) {
-        errors.push('header symbol must link to Netresearch DTT GmbH');
+        || !owner.attrs.some(attribute => attribute.name === 'href' && attribute.value === 'https://www.lufox.de/')) {
+        errors.push('header symbol must link to Lufox Digital GmbH');
     }
-    if (logo?.attributes.width !== '44' || logo?.attributes.height !== '44' || logo?.attributes.alt !== 'Netresearch DTT GmbH') {
+    if (logo?.attributes.width !== '44' || logo?.attributes.height !== '44' || logo?.attributes.alt !== 'Lufox Digital GmbH') {
         errors.push('header symbol must retain its dimensions and accessible name');
     }
     if (createHash('sha256').update(symbol).digest('hex') !== SYMBOL_SHA256) errors.push('header symbol differs from the authentic brand asset');
