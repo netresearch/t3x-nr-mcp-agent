@@ -6,7 +6,7 @@ import {readFileSync} from 'node:fs';
 import {renderSiteHeader} from './site-shell/render-site-shell.mjs';
 import {hasStatusFacts, verifyBusinessContacts, verifyNotFoundPage, verifySiteShell} from './verify-site-shell.mjs';
 import {attrs} from './check-accessibility.mjs';
-const symbol = readFileSync(new URL('./site-shell/netresearch-symbol-only.svg', import.meta.url));
+const symbol = readFileSync(new URL('./site-shell/lufox-symbol-only.svg', import.meta.url));
 const contextFixtures = JSON.parse(readFileSync(new URL('./site-shell-context-fixtures.json', import.meta.url), 'utf8'));
 test('header identity and family navigation require real document elements', () => {
     assert.deepEqual(verifySiteShell(contextFixtures.positive, symbol), []);
@@ -186,8 +186,8 @@ test('shared header carries exactly one authentic, linked brand symbol', () => {
 test('logo gate rejects duplicates, wrong company targets and altered assets', () => {
     const img = header.match(/<img[^>]*>/)[0];
     assert.notDeepEqual(verifySiteShell(header + img, symbol), []);
-    assert.notDeepEqual(verifySiteShell(header.replace('https://www.netresearch.de/', 'https://example.com/'), symbol), []);
-    assert.notDeepEqual(verifySiteShell(header, Buffer.from(symbol.toString().replace('#2F99A4', '#000000'))), []);
+    assert.notDeepEqual(verifySiteShell(header.replace('https://www.lufox.de/', 'https://example.com/'), symbol), []);
+    assert.notDeepEqual(verifySiteShell(header, Buffer.from(symbol.toString().replace('#2563EB', '#15171C'))), []);
 });
 
 for (const [lang, expected] of Object.entries({

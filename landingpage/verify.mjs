@@ -20,7 +20,7 @@ import {hasStatusFacts, verifyBusinessContacts, verifyNotFoundPage, verifySiteSh
 
 const root = resolve(dirname(fileURLToPath(import.meta.url)), '..');
 const output = resolve(root, '.Build/site');
-const headerSymbol = await readFile(resolve(output, 'assets/site-shell/netresearch-symbol-only.svg')).catch(() => Buffer.alloc(0));
+const headerSymbol = await readFile(resolve(output, 'assets/site-shell/lufox-symbol-only.svg')).catch(() => Buffer.alloc(0));
 
 // Trusted deployment configuration, independent of the rendered canonical.
 const deploymentOrigin = process.env.PAGES_ORIGIN || 'https://netresearch.github.io';
