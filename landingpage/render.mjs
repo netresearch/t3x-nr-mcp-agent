@@ -84,7 +84,7 @@ async function buildManifest() {
         const headers = {Accept: 'application/vnd.github+json'};
         if (process.env.GITHUB_TOKEN) headers.Authorization = `Bearer ${process.env.GITHUB_TOKEN}`;
         const response = await fetch(
-            'https://api.github.com/repos/netresearch/t3x-nr-mcp-agent/releases/latest',
+            'https://api.github.com/repos/lufox-digital/t3x-nr-mcp-agent/releases/latest',
             {headers, signal: AbortSignal.timeout(15000)},
         );
         if (response.ok) {
