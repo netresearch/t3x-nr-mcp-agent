@@ -1,0 +1,1 @@
+- The product page at https://netresearch.github.io/t3x-nr-mcp-agent/ uses the Lufox colours and fonts (Manrope, IBM Plex Sans) below the shared header, names Lufox Digital GmbH in its footer, metadata and project manifest, links the Lufox contact, imprint and privacy pages, and shows the Lufox favicon and social preview cards.

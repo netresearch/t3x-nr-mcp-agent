@@ -16,22 +16,49 @@ og:image has to resolve, and the card only changes when the headline does.
 
 from __future__ import annotations
 
+import atexit
 import html
-from pathlib import Path
-
 import json
-
-import cairosvg
+import os
+import shutil
+import tempfile
+from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
 CONTENT = HERE / "content"
 ASSETS = HERE / "assets"
 
-TEAL = "#2F99A4"
-ORANGE = "#FF4D00"
-BACKGROUND = "#0f1115"
-TEXT = "#e8eaed"
-MUTED = "#9aa0a6"
+FONTS = ASSETS / "fonts"
+LOGO = HERE / "lufox_horizontal_schwarz-blau.svg"
+
+# Lufox tokens: surface-100, brand blue, ink and ink-muted.
+BACKGROUND = "#F5F3EE"
+BLUE = "#2563EB"
+TEXT = "#15171C"
+MUTED = "#3D4048"
+
+# Cairo finds fonts through fontconfig only. Point it at the page's own woff2
+# files so the card uses Manrope and IBM Plex Sans rather than a system
+# fallback. The @fontsource Manrope files name their family "Manrope
+# ExtraLight"; the alias maps the CSS name onto it.
+_FONTCONFIG_DIR = tempfile.mkdtemp(prefix="render-og-fonts-")
+atexit.register(shutil.rmtree, _FONTCONFIG_DIR, ignore_errors=True)
+_FONTCONFIG = Path(_FONTCONFIG_DIR) / "fonts.conf"
+_FONTCONFIG.write_text(
+    f"""<?xml version="1.0"?>
+<!DOCTYPE fontconfig SYSTEM "fonts.dtd">
+<fontconfig>
+  <include ignore_missing="yes">/etc/fonts/fonts.conf</include>
+  <dir>{html.escape(str(FONTS))}</dir>
+  <cachedir>{html.escape(_FONTCONFIG_DIR)}</cachedir>
+  <alias binding="same"><family>Manrope</family><prefer><family>Manrope ExtraLight</family></prefer></alias>
+</fontconfig>
+""",
+    encoding="utf-8",
+)
+os.environ["FONTCONFIG_FILE"] = str(_FONTCONFIG)
+
+import cairosvg  # noqa: E402  (fontconfig reads FONTCONFIG_FILE when cairo loads)
 
 SUBTITLE = {
     "en": "Alpha — reads by default, asks before it writes",
@@ -62,16 +89,18 @@ def card(title: str, subtitle: str) -> str:
     )
     # Anchor the block so one-line and three-line titles both sit sensibly.
     baseline = 330 - (len(lines) - 1) * 39
+    # Nest the logo's own markup: cairosvg does not scale an SVG <image> to its box.
+    logo = LOGO.read_text(encoding="utf-8")
+    logo = logo[logo.index(">", logo.index("<svg")) + 1 : logo.rindex("</svg>")]
 
     return f"""<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630">
   <rect width="1200" height="630" fill="{BACKGROUND}"/>
-  <rect width="1200" height="10" fill="{TEAL}"/>
-  <rect x="72" y="{baseline - 110}" width="120" height="8" fill="{ORANGE}"/>
-  <text x="72" y="110" font-family="Raleway, 'Open Sans', sans-serif" font-size="34"
-        font-weight="600" fill="{TEAL}">netresearch</text>
-  <text x="72" y="{baseline}" font-family="Raleway, 'Open Sans', sans-serif" font-size="66"
-        font-weight="700" fill="{TEXT}">{tspans}</text>
-  <text x="72" y="558" font-family="'Open Sans', sans-serif" font-size="26"
+  <rect width="1200" height="10" fill="{BLUE}"/>
+  <rect x="72" y="{baseline - 110}" width="120" height="8" fill="{BLUE}"/>
+  <svg x="72" y="72" width="192" height="48" viewBox="134.3 94.6 1340.4 335.4">{logo}</svg>
+  <text x="72" y="{baseline}" font-family="Manrope" font-size="66"
+        font-weight="800" letter-spacing="-2" fill="{TEXT}">{tspans}</text>
+  <text x="72" y="558" font-family="IBM Plex Sans" font-size="26"
         fill="{MUTED}">{html.escape(subtitle)}</text>
 </svg>"""
 

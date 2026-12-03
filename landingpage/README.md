@@ -61,7 +61,7 @@ the project out of alpha is one edit, not a search across files.
 
 `render.mjs` publishes `project-manifest.json` at the site root. The portfolio
 aggregates it into <https://netresearch.github.io/projects.json>, so every
-Netresearch page that shows a status for nr-mcp-agent reads it from there.
+Lufox page that shows a status for nr-mcp-agent reads it from there.
 
 ## Build gate
 
@@ -80,7 +80,7 @@ report-only exception.
 
 ## Page navigation and appearance
 
-The shared Netresearch header provides the portfolio, projects, AI stack and
+The shared Lufox header provides the portfolio, projects, AI stack and
 impact routes, DE/EN links and an appearance disclosure with native System,
 Light and Dark radio buttons. The global menu uses native details on mobile;
 it remains usable without JavaScript. Escape closes an enhanced disclosure and

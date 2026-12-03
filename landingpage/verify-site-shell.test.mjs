@@ -22,9 +22,9 @@ const recoveryHomes = `<a href="${recoveryRoot}" lang="en" hreflang="en">English
 function recoveryFixture(metadata = realRecoveryMetadata, homes = recoveryHomes) {
     const shell = renderSiteHeader({lang: 'en', assetBase: '/example/assets/site-shell',
         languageUrls: {en: recoveryRoot, de: recoveryRoot + 'de/'}, active: null,
-        contactHref: 'https://www.netresearch.de/en/contact/?utm_source=fixture&utm_medium=fixture&utm_campaign=fixture&utm_content=header'});
+        contactHref: 'https://www.lufox.de/en/contact/?utm_source=fixture&utm_medium=fixture&utm_campaign=fixture&utm_content=header'});
     return `<!doctype html><html lang="en"><head>${metadata}</head><body>${shell}<main><h1>Page not found</h1>${homes}</main>
-        <footer><a data-cta="business" data-cta-position="footer" href="https://www.netresearch.de/en/contact/?utm_source=fixture&amp;utm_medium=fixture&amp;utm_campaign=fixture&amp;utm_content=footer">Contact</a></footer></body></html>`;
+        <footer><a data-cta="business" data-cta-position="footer" href="https://www.lufox.de/en/contact/?utm_source=fixture&amp;utm_medium=fixture&amp;utm_campaign=fixture&amp;utm_content=footer">Contact</a></footer></body></html>`;
 }
 test('recovery metadata must be real and home links must be inside the actual main', () => {
     assert.deepEqual(verifyNotFoundPage(recoveryFixture(), symbol, recoveryRoot), []);
@@ -161,25 +161,25 @@ test('attribute parsing consumes complete names and quoted values atomically', (
 // Static examples keep real contact nodes after script-shaped attribute text.
 const quotedScriptFixtures = {
     en: `<div data-example="<script>"></div><header data-nr-shell>
-        <a class="nr-shell-contact" href="https://www.netresearch.de/en/contact/?utm_source=x&amp;utm_medium=x&amp;utm_campaign=x&amp;utm_content=header">Contact</a>
-        <a class="nr-shell-menu-contact" href="https://www.netresearch.de/en/contact/?utm_source=x&amp;utm_medium=x&amp;utm_campaign=x&amp;utm_content=menu">Contact</a>
-        </header><a data-cta="business" href="https://www.netresearch.de/en/contact/?utm_source=x&amp;utm_medium=x&amp;utm_campaign=x&amp;utm_content=hero">Hero</a></script>`,
+        <a class="nr-shell-contact" href="https://www.lufox.de/en/contact/?utm_source=x&amp;utm_medium=x&amp;utm_campaign=x&amp;utm_content=header">Contact</a>
+        <a class="nr-shell-menu-contact" href="https://www.lufox.de/en/contact/?utm_source=x&amp;utm_medium=x&amp;utm_campaign=x&amp;utm_content=menu">Contact</a>
+        </header><a data-cta="business" href="https://www.lufox.de/en/contact/?utm_source=x&amp;utm_medium=x&amp;utm_campaign=x&amp;utm_content=hero">Hero</a></script>`,
     de: `<div data-example="<script>"></div><header data-nr-shell>
-        <a class="nr-shell-contact" href="https://www.netresearch.de/kontakt/?utm_source=x&amp;utm_medium=x&amp;utm_campaign=x&amp;utm_content=header">Kontakt</a>
-        <a class="nr-shell-menu-contact" href="https://www.netresearch.de/kontakt/?utm_source=x&amp;utm_medium=x&amp;utm_campaign=x&amp;utm_content=menu">Kontakt</a>
-        </header><a data-cta="business" href="https://www.netresearch.de/kontakt/?utm_source=x&amp;utm_medium=x&amp;utm_campaign=x&amp;utm_content=hero">Hero</a></script>`,
+        <a class="nr-shell-contact" href="https://www.lufox.de/kontakt/?utm_source=x&amp;utm_medium=x&amp;utm_campaign=x&amp;utm_content=header">Kontakt</a>
+        <a class="nr-shell-menu-contact" href="https://www.lufox.de/kontakt/?utm_source=x&amp;utm_medium=x&amp;utm_campaign=x&amp;utm_content=menu">Kontakt</a>
+        </header><a data-cta="business" href="https://www.lufox.de/kontakt/?utm_source=x&amp;utm_medium=x&amp;utm_campaign=x&amp;utm_content=hero">Hero</a></script>`,
 };
 const inertScriptFixtures = {
     en: `<script type="application/json"><header>
-        <a class="nr-shell-contact" href="https://www.netresearch.de/en/contact/?utm_source=x&amp;utm_medium=x&amp;utm_campaign=x&amp;utm_content=header">Contact</a>
-        <a class="nr-shell-menu-contact" href="https://www.netresearch.de/en/contact/?utm_source=x&amp;utm_medium=x&amp;utm_campaign=x&amp;utm_content=menu">Contact</a>
-        </header><a data-cta="business" href="https://www.netresearch.de/en/contact/?utm_source=x&amp;utm_medium=x&amp;utm_campaign=x&amp;utm_content=hero">Hero</a></script>`,
+        <a class="nr-shell-contact" href="https://www.lufox.de/en/contact/?utm_source=x&amp;utm_medium=x&amp;utm_campaign=x&amp;utm_content=header">Contact</a>
+        <a class="nr-shell-menu-contact" href="https://www.lufox.de/en/contact/?utm_source=x&amp;utm_medium=x&amp;utm_campaign=x&amp;utm_content=menu">Contact</a>
+        </header><a data-cta="business" href="https://www.lufox.de/en/contact/?utm_source=x&amp;utm_medium=x&amp;utm_campaign=x&amp;utm_content=hero">Hero</a></script>`,
     de: `<script type="application/json"><header>
-        <a class="nr-shell-contact" href="https://www.netresearch.de/kontakt/?utm_source=x&amp;utm_medium=x&amp;utm_campaign=x&amp;utm_content=header">Kontakt</a>
-        <a class="nr-shell-menu-contact" href="https://www.netresearch.de/kontakt/?utm_source=x&amp;utm_medium=x&amp;utm_campaign=x&amp;utm_content=menu">Kontakt</a>
-        </header><a data-cta="business" href="https://www.netresearch.de/kontakt/?utm_source=x&amp;utm_medium=x&amp;utm_campaign=x&amp;utm_content=hero">Hero</a></script>`,
+        <a class="nr-shell-contact" href="https://www.lufox.de/kontakt/?utm_source=x&amp;utm_medium=x&amp;utm_campaign=x&amp;utm_content=header">Kontakt</a>
+        <a class="nr-shell-menu-contact" href="https://www.lufox.de/kontakt/?utm_source=x&amp;utm_medium=x&amp;utm_campaign=x&amp;utm_content=menu">Kontakt</a>
+        </header><a data-cta="business" href="https://www.lufox.de/kontakt/?utm_source=x&amp;utm_medium=x&amp;utm_campaign=x&amp;utm_content=hero">Hero</a></script>`,
 };
-const header = renderSiteHeader({lang: 'en', assetBase: 'assets/site-shell', languageUrls: {en: './', de: 'de/'}, active: null, contactHref: 'https://www.netresearch.de/kontakt/'});
+const header = renderSiteHeader({lang: 'en', assetBase: 'assets/site-shell', languageUrls: {en: './', de: 'de/'}, active: null, contactHref: 'https://www.lufox.de/kontakt/'});
 test('shared header carries exactly one authentic, linked brand symbol', () => {
     assert.deepEqual(verifySiteShell(header, symbol), []);
 });
@@ -195,7 +195,7 @@ for (const [lang, expected] of Object.entries({
     de: ['https://netresearch.github.io/de/', 'https://netresearch.github.io/de/projekte/', 'https://netresearch.github.io/modularer-ki-stack-page/', 'https://netresearch.github.io/claude-code-marketplace/de/', 'https://netresearch.github.io/maint/de/'],
 })) {
     test(`desktop and mobile family navigation retain every ${lang} destination`, () => {
-        const markup = renderSiteHeader({lang, assetBase: 'assets/site-shell', languageUrls: {en: './', de: 'de/'}, active: null, contactHref: 'https://www.netresearch.de/kontakt/'});
+        const markup = renderSiteHeader({lang, assetBase: 'assets/site-shell', languageUrls: {en: './', de: 'de/'}, active: null, contactHref: 'https://www.lufox.de/kontakt/'});
         const links = [...markup.matchAll(/class="nr-shell-link" href="([^"]+)"/g)].map(match => match[1]);
         assert.deepEqual(links, [...expected, ...expected]);
         assert.deepEqual(verifySiteShell(markup, symbol, lang), []);
@@ -203,7 +203,7 @@ for (const [lang, expected] of Object.entries({
         assert.notDeepEqual(verifySiteShell(markup.replace('nr-shell-menu-panel', 'missing-menu'), symbol, lang), []);
     });
     test(`all marked ${lang} business CTAs are checked even while a valid footer remains`, () => {
-        const base = lang === 'de' ? 'https://www.netresearch.de/kontakt/' : 'https://www.netresearch.de/en/contact/';
+        const base = lang === 'de' ? 'https://www.lufox.de/kontakt/' : 'https://www.lufox.de/en/contact/';
         const contact = `${base}?utm_source=github-pages&amp;utm_medium=referral&amp;utm_campaign=fixture&amp;utm_content=`;
         const shell = renderSiteHeader({lang, assetBase: 'assets/site-shell', languageUrls: {en: './', de: 'de/'}, active: null, contactHref: contact.replaceAll('&amp;', '&') + 'header'});
         const fixture = href => shell + `<a data-cta="business"${href === null ? '' : ` href="${href}"`}>Hero</a><a data-cta="business" href="${contact}footer">Footer</a>`;

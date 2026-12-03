@@ -284,7 +284,7 @@
   },
   "capabilityCard": {
     "heading": "AI capability card",
-    "intro": "The same fields on every Netresearch AI product, so they can be compared rather than admired.",
+    "intro": "The same fields on every Lufox AI product, so they can be compared rather than admired.",
     "labels": {
       "intended_purpose": "Intended purpose",
       "excluded_uses": "Excluded uses",
@@ -337,7 +337,7 @@
     "source": "View the source"
   },
   "footer": {
-    "company": "Netresearch DTT GmbH",
+    "company": "Lufox Digital GmbH",
     "source": "Source on GitHub",
     "docs": "Documentation",
     "contact": "Contact",

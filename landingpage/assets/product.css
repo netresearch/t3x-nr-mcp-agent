@@ -10,55 +10,34 @@
  */
 
 /*
- * Netresearch brand styling for the nr_browser_ai demo page.
+ * Lufox brand styling (Lufox Design System tokens, see the lufox-branding skill).
  *
- * Fonts are self-hosted: the page must issue no third-party request, both
- * because it argues for on-device processing and because hotlinking a font CDN
- * is not an option for a German company.
+ * Fonts are self-hosted: the page must issue no third-party request, because
+ * hotlinking a font CDN is not an option for a German company. Manrope sets
+ * headings, eyebrows and card titles; IBM Plex Sans sets body text, buttons and
+ * labels (SIL OFL 1.1; licences in fonts/).
  *
- * Teal #2F99A4 reaches only 3.38:1 on white, so it is used for large text, fills
- * and borders only. Body-size teal text uses #15585E (8.1:1) and teal fills
- * carrying normal-size white text use #257880 (5.2:1). The accent #FF4D00 is
- * 3.32:1 on white and 3.12:1 on the alpha banner's tint, so accent-coloured
- * text uses #9A2E00 (7.1:1 and 7.6:1). Same hues throughout; only the
- * luminance changes.
+ * Text, links and labels are ink (#15171C light, #F5F3EE dark), underlined where
+ * they are links: the enhanced-contrast gate needs 7:1 and brand blue #2563EB
+ * reaches only 5.17:1 on white. Brand blue (#60A5FA on dark) marks focus rings,
+ * borders and small accents. #5F626A / #9A9DA4 are for control borders only;
+ * they stay below 7:1 as text. #2A2D34 (dark tint) is derived, not a design
+ * system token. No gradients, no drop shadows.
  */
 
-@font-face {
-    font-family: 'Raleway';
-    font-style: normal;
-    font-weight: 600;
-    font-display: swap;
-    src: url('fonts/raleway-latin-600-normal.woff2') format('woff2');
-}
-@font-face {
-    font-family: 'Raleway';
-    font-style: normal;
-    font-weight: 700;
-    font-display: swap;
-    src: url('fonts/raleway-latin-700-normal.woff2') format('woff2');
-}
-@font-face {
-    font-family: 'Open Sans';
-    font-style: normal;
-    font-weight: 400;
-    font-display: swap;
-    src: url('fonts/open-sans-latin-400-normal.woff2') format('woff2');
-}
-@font-face {
-    font-family: 'Open Sans';
-    font-style: normal;
-    font-weight: 600;
-    font-display: swap;
-    src: url('fonts/open-sans-latin-600-normal.woff2') format('woff2');
-}
-/* Lufox fonts of the shared site shell (SIL OFL 1.1; licences in fonts/). */
 @font-face {
     font-family: 'Manrope';
     font-style: normal;
     font-weight: 700;
     font-display: swap;
     src: url('fonts/manrope-latin-700-normal.woff2') format('woff2');
+}
+@font-face {
+    font-family: 'Manrope';
+    font-style: normal;
+    font-weight: 800;
+    font-display: swap;
+    src: url('fonts/manrope-latin-800-normal.woff2') format('woff2');
 }
 @font-face {
     font-family: 'IBM Plex Sans';
@@ -77,71 +56,84 @@
 
 :root {
     color-scheme: light;
-    --nr-primary: #2F99A4;
-    --nr-primary-fill: #15585E;
-    --nr-primary-dark: #0A5057;
-    --nr-primary-text: #15585E;
-    --nr-primary-deep: #0A5057;
-    --nr-accent: #FF4D00;
-    --nr-accent-text: #9A2E00;
-    --nr-text: #4D4F57;
-    --nr-text-strong: #3F4046;
-    --nr-border: #CCCDCC;
-    --nr-border-strong: #8A8B93;
-    --nr-border-light: #E5E5E5;
+    --nr-primary: #2563EB;
+    --nr-primary-fill: #15171C;
+    --nr-primary-hover: #3D4048;
+    --nr-on-solid: #FFFFFF;
+    --nr-primary-dark: #15171C;
+    --nr-primary-text: #15171C;
+    --nr-primary-deep: #15171C;
+    --nr-accent: #2563EB;
+    --nr-accent-text: #15171C;
+    --nr-text: #3D4048;
+    --nr-text-strong: #15171C;
+    --nr-border: #15171C1F;
+    --nr-border-strong: #5F626A;
+    --nr-border-light: #15171C1F;
     --nr-bg: #FFFFFF;
-    --nr-bg-alt: #F5F5F5;
-    --nr-tint: #E6F2F3;
-    --nr-warning-bg: #FFF6DB;
-    --nr-warning-text: #6E4C00;
-    --nr-footer-bg: #3F4046;
-    --nr-focus: #15585E;
-    --font-headline: 'Raleway', system-ui, sans-serif;
-    --font-body: 'Open Sans', system-ui, sans-serif;
+    --nr-bg-alt: #F5F3EE;
+    --nr-tint: #F5F3EE;
+    --nr-warning-bg: #F5F3EE;
+    --nr-warning-text: #15171C;
+    --nr-footer-bg: #15171C;
+    --nr-focus: #2563EB;
+    --font-headline: 'Manrope', 'Helvetica Neue', Arial, sans-serif;
+    --font-body: 'IBM Plex Sans', system-ui, sans-serif;
     --wrap: 64rem;
 }
 
-@media (prefers-color-scheme: dark) {
+/* Screen only: printing keeps the light paper colours whatever the scheme. */
+@media screen and (prefers-color-scheme: dark) {
     :root:not([data-theme="light"]) {
-    color-scheme: dark;
-    --nr-primary-fill: #0A5057;
-    --nr-primary-dark: #7FD6E0;
-    --nr-primary-text: #5FC6D2;
-    --nr-primary-deep: #7FD6E0;
-    --nr-accent-text: #FF9166;
-    --nr-text: #E8EDEF;
-    --nr-text-strong: #E8EDEF;
-    --nr-border: #2A3238;
-    --nr-border-strong: #6B7680;
-    --nr-border-light: #3A454D;
-    --nr-bg: #14181B;
-    --nr-bg-alt: #1E2429;
-    --nr-tint: #0E2E33;
-    --nr-warning-bg: #33280A;
-    --nr-warning-text: #F2CE5C;
-    --nr-footer-bg: #10161A;
-    --nr-focus: #5FC6D2;
+        color-scheme: dark;
+        --nr-primary: #60A5FA;
+        --nr-primary-fill: #F5F3EE;
+        --nr-primary-hover: #C5C7CC;
+        --nr-on-solid: #15171C;
+        --nr-primary-dark: #F5F3EE;
+        --nr-primary-text: #F5F3EE;
+        --nr-primary-deep: #F5F3EE;
+        --nr-accent: #60A5FA;
+        --nr-accent-text: #F5F3EE;
+        --nr-text: #C5C7CC;
+        --nr-text-strong: #F5F3EE;
+        --nr-border: #F5F3EE29;
+        --nr-border-strong: #9A9DA4;
+        --nr-border-light: #F5F3EE29;
+        --nr-bg: #15171C;
+        --nr-bg-alt: #1F2228;
+        --nr-tint: #2A2D34;
+        --nr-warning-bg: #1F2228;
+        --nr-warning-text: #F5F3EE;
+        --nr-footer-bg: #15171C;
+        --nr-focus: #60A5FA;
     }
 }
-:root[data-theme="dark"] {
-    color-scheme: dark;
-    --nr-primary-fill: #0A5057;
-    --nr-primary-dark: #7FD6E0;
-    --nr-primary-text: #5FC6D2;
-    --nr-primary-deep: #7FD6E0;
-    --nr-accent-text: #FF9166;
-    --nr-text: #E8EDEF;
-    --nr-text-strong: #E8EDEF;
-    --nr-border: #2A3238;
-    --nr-border-strong: #6B7680;
-    --nr-border-light: #3A454D;
-    --nr-bg: #14181B;
-    --nr-bg-alt: #1E2429;
-    --nr-tint: #0E2E33;
-    --nr-warning-bg: #33280A;
-    --nr-warning-text: #F2CE5C;
-    --nr-footer-bg: #10161A;
-    --nr-focus: #5FC6D2;
+@media screen {
+    :root[data-theme="dark"] {
+        color-scheme: dark;
+        --nr-primary: #60A5FA;
+        --nr-primary-fill: #F5F3EE;
+        --nr-primary-hover: #C5C7CC;
+        --nr-on-solid: #15171C;
+        --nr-primary-dark: #F5F3EE;
+        --nr-primary-text: #F5F3EE;
+        --nr-primary-deep: #F5F3EE;
+        --nr-accent: #60A5FA;
+        --nr-accent-text: #F5F3EE;
+        --nr-text: #C5C7CC;
+        --nr-text-strong: #F5F3EE;
+        --nr-border: #F5F3EE29;
+        --nr-border-strong: #9A9DA4;
+        --nr-border-light: #F5F3EE29;
+        --nr-bg: #15171C;
+        --nr-bg-alt: #1F2228;
+        --nr-tint: #2A2D34;
+        --nr-warning-bg: #1F2228;
+        --nr-warning-text: #F5F3EE;
+        --nr-footer-bg: #15171C;
+        --nr-focus: #60A5FA;
+    }
 }
 
 *, *::before, *::after { box-sizing: border-box; }
@@ -158,7 +150,7 @@ body {
 
 h1, h2, h3 {
     font-family: var(--font-headline);
-    font-weight: 700;
+    font-weight: 800;
     color: var(--nr-text-strong);
     line-height: 1.25;
     text-wrap: balance;
@@ -171,10 +163,10 @@ h3 { font-size: 1.2rem; font-weight: 700; margin: 0 0 0.5rem; }
 p { margin: 0 0 1rem; }
 p:last-child { margin-bottom: 0; }
 
-a { color: var(--nr-primary-text); text-underline-offset: 0.15em; }
-a:hover { color: var(--nr-primary-dark); }
+a { color: var(--nr-primary-text); text-decoration-line: underline; text-underline-offset: 0.15em; }
+a:hover { color: var(--nr-primary-dark); text-decoration-thickness: 0.125em; }
 a:focus-visible {
-    outline: 0.1875rem solid var(--nr-primary-dark);
+    outline: 0.1875rem solid var(--nr-focus);
     outline-offset: 0.125rem;
     border-radius: 0.125rem;
 }
@@ -214,16 +206,14 @@ pre:not(.nr-browser-ai *) code { background: none; padding: 0; font-size: 1em; }
 .hero {
     padding-block: clamp(2.5rem, 1rem + 6vw, 5rem);
     position: relative;
-    background: linear-gradient(115deg, #15585E, #0A5057 65%, #073C42);
-    color: #FFFFFF;
+    background: #15171C;
+    color: #F5F3EE;
 }
 
 .eyebrow {
     font-family: var(--font-headline);
-    font-weight: 600;
-    letter-spacing: 0.08em;
-    text-transform: uppercase;
-    font-size: .875rem;
+    font-weight: 700;
+    font-size: 1rem;
     color: var(--nr-primary-text);
     margin-block-end: 0.75rem;
 }
@@ -274,19 +264,20 @@ pre:not(.nr-browser-ai *) code { background: none; padding: 0; font-size: 1em; }
     background: var(--nr-bg-alt);
 }
 
-.link-strong { font-family: var(--font-headline); font-weight: 600; }
+.link-strong { font-family: var(--font-headline); font-weight: 700; }
 
 /* Footer ---------------------------------------------------------------- */
 
 .site-footer {
     background: var(--nr-footer-bg);
-    color: #FFFFFF;
+    border-block-start: 1px solid #F5F3EE29;
+    color: #F5F3EE;
     padding-block: 2.25rem;
     margin-block-start: 1rem;
 }
 
-.site-footer a { color: #FFFFFF; }
-.site-footer a:focus-visible { outline-color: #FFFFFF; }
+.site-footer a { color: #F5F3EE; }
+.site-footer a:focus-visible { outline-color: #60A5FA; }
 .site-footer__meta { font-size: 0.875rem; opacity: 1; margin-block-start: 0.5rem; }
 
 /* Motion ---------------------------------------------------------------- */
@@ -333,7 +324,7 @@ pre:not(.nr-browser-ai *) code { background: none; padding: 0; font-size: 1em; }
     top: 1rem;
     z-index: 1100;
     background: var(--nr-primary-fill);
-    color: #fff;
+    color: var(--nr-on-solid);
     padding: .5rem 1rem;
     border-radius: 6px;
 }
@@ -345,7 +336,7 @@ pre:not(.nr-browser-ai *) code { background: none; padding: 0; font-size: 1em; }
     padding: 0 1.25rem;
     border: 1px solid var(--nr-border-strong);
     border-radius: 10px;
-    font-family: var(--font-headline);
+    font-family: var(--font-body);
     font-weight: 600;
     text-decoration: none;
     color: var(--nr-text-strong);
@@ -355,9 +346,9 @@ pre:not(.nr-browser-ai *) code { background: none; padding: 0; font-size: 1em; }
 .btn--primary {
     background: var(--nr-primary-fill);
     border-color: var(--nr-primary-fill);
-    color: #fff;
+    color: var(--nr-on-solid);
 }
-.btn--primary:hover { background: #073C42; border-color: #073C42; color: #fff; }
+.btn--primary:hover { background: var(--nr-primary-hover); border-color: var(--nr-primary-hover); color: var(--nr-on-solid); }
 
 .hero__cta { display: flex; flex-wrap: wrap; gap: .75rem; margin-top: 1.5rem; }
 
@@ -374,7 +365,7 @@ pre:not(.nr-browser-ai *) code { background: none; padding: 0; font-size: 1em; }
 }
 .status-facts dt,
 .capability-check dt {
-    font-family: var(--font-headline);
+    font-family: var(--font-body);
     font-size: .875rem;
     text-transform: uppercase;
     letter-spacing: .06em;
@@ -398,7 +389,7 @@ pre:not(.nr-browser-ai *) code { background: none; padding: 0; font-size: 1em; }
     text-transform: uppercase;
     letter-spacing: .05em;
 }
-/* Orange is the accent and stays reserved for the stages that carry a warning. */
+/* The stage is a word first; every stage is ink on the alternate surface (7:1 text contrast). */
 .status-pill--concept,
 .status-pill--poc,
 .status-pill--alpha { color: var(--nr-warning-text); background: var(--nr-warning-bg); }
@@ -460,7 +451,7 @@ pre:not(.nr-browser-ai *) code { background: none; padding: 0; font-size: 1em; }
     border-bottom: 1px solid var(--nr-border-light);
 }
 .data-table thead th {
-    font-family: var(--font-headline);
+    font-family: var(--font-body);
     font-size: .875rem;
     text-transform: uppercase;
     letter-spacing: .06em;
@@ -651,21 +642,19 @@ button:focus-visible, select:focus-visible, [tabindex]:focus-visible {
     inset: 1.5rem 2rem auto auto;
     width: min(20vw, 12rem);
     aspect-ratio: 1;
-    border: 1px solid rgb(255 255 255 / .18);
-    box-shadow: 1rem 1rem 0 -1px #15585E, 1rem 1rem 0 0 rgb(255 255 255 / .15);
+    border: 1px solid #F5F3EE29;
     pointer-events: none;
 }
 .hero > .wrap { position: relative; }
-.hero h1, .hero .eyebrow, .hero .status-facts__note { color: #FFFFFF; }
+.hero h1, .hero .eyebrow, .hero .status-facts__note { color: #F5F3EE; }
 .eyebrow::before { content: ''; display: inline-block; width: .5rem; height: .5rem; border-radius: 50%; background: var(--nr-accent); margin-inline-end: .5rem; }
 .hero .status-facts, .hero .answers, .hero .alpha-banner { color: var(--nr-text); }
-.hero .btn--primary { background: #FFFFFF; color: #0A5057; border-color: #FFFFFF; }
-.hero .btn--primary:hover { background: #E6F2F3; color: #0A5057; }
-.hero .btn--secondary { background: transparent; color: #FFFFFF; border-color: #FFFFFF; }
-.hero .btn--secondary:hover { background: #FFFFFF; color: #0A5057; }
-.hero .btn:focus-visible { outline-color: #FFFFFF; }
+.hero .btn--primary { background: #F5F3EE; color: #15171C; border-color: #F5F3EE; }
+.hero .btn--primary:hover { background: #C5C7CC; color: #15171C; border-color: #C5C7CC; }
+.hero .btn--secondary { background: transparent; color: #F5F3EE; border-color: #F5F3EE; }
+.hero .btn--secondary:hover { background: #F5F3EE; color: #15171C; }
+.hero .btn:focus-visible { outline-color: #60A5FA; }
 .status-pill::before { content: ''; display: inline-block; width: .45rem; height: .45rem; margin-inline-end: .35rem; border-radius: 50%; background: currentColor; }
-.card, .answers, .status-facts, .capability-check { box-shadow: 0 2px 5px rgb(0 0 0 / .025), 0 8px 24px rgb(0 0 0 / .035); }
 .alpha-banner, .limits, .fallback-note { border: 1px solid var(--nr-border-light); border-radius: 16px; background: var(--nr-bg); color: var(--nr-text); }
 .capability-card__limits { background: var(--nr-bg-alt); }
 @media (max-width: 30rem) {
