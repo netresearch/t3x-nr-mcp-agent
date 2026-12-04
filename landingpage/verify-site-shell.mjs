@@ -128,7 +128,7 @@ function contactIssues(link, lang) {
         return ['business contact link has a missing or invalid href'];
     }
     const expectedPath = lang === 'de' ? '/kontakt/' : '/en/contact/';
-    if (target.origin !== 'https://www.netresearch.de' || target.pathname !== expectedPath) {
+    if (target.origin !== 'https://www.lufox.de' || target.pathname !== expectedPath) {
         errors.push(`business contact link has the wrong destination or language: ${link.href}`);
     }
     for (const param of ['utm_source', 'utm_medium', 'utm_campaign', 'utm_content']) {

@@ -284,7 +284,7 @@
   },
   "capabilityCard": {
     "heading": "KI-Faktenkarte",
-    "intro": "Auf jedem KI-Produkt von Netresearch dieselben Felder – damit sie vergleichbar sind und nicht nur beeindruckend.",
+    "intro": "Auf jedem KI-Produkt von Lufox dieselben Felder – damit sie vergleichbar sind und nicht nur beeindruckend.",
     "labels": {
       "intended_purpose": "Vorgesehener Zweck",
       "excluded_uses": "Ausdrücklich nicht dafür",
@@ -374,7 +374,7 @@
     "source": "Quellcode ansehen"
   },
   "footer": {
-    "company": "Netresearch DTT GmbH",
+    "company": "Lufox Digital GmbH",
     "source": "Quellcode auf GitHub",
     "docs": "Dokumentation",
     "contact": "Kontakt",

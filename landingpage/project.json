@@ -13,13 +13,13 @@
     "into any page."
   ],
   "stage": "alpha",
-  "owner": "Netresearch DTT GmbH — nr-mcp-agent maintainers",
+  "owner": "Lufox Digital GmbH — nr-mcp-agent maintainers",
   "last_verified": "2026-10-24",
   "license": "GPL-2.0-or-later",
   "repository": "https://github.com/netresearch/t3x-nr-mcp-agent",
   "documentation": "https://netresearch.github.io/t3x-nr-mcp-agent/docs/",
   "demo": null,
-  "support": "https://www.netresearch.de/kontakt/",
+  "support": "https://www.lufox.de/kontakt/",
   "providers": [
     "Whatever nr-llm is configured with — this extension has no provider of its own."
   ],

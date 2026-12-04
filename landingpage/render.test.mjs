@@ -41,13 +41,13 @@ for (const [basePath, expected] of [
                 assert.ok(html.includes(`content="${expected}assets/og-mcp-agent-${locale}.png"`));
                 assert.ok(html.includes(`rel="sitemap" href="${expected}sitemap.xml"`));
                 const contactPath = locale === 'de' ? '/kontakt/' : '/en/contact/';
-                const contactLinks = [...html.matchAll(/href="(https:\/\/www\.netresearch\.de\/(?:kontakt|en\/contact)\/[^"]*)"/g)];
+                const contactLinks = [...html.matchAll(/href="(https:\/\/www\.lufox\.de\/(?:kontakt|en\/contact)\/[^"]*)"/g)];
                 assert.ok(contactLinks.length >= 4, 'header, hero, final CTA and footer retain contact links');
                 for (const [, href] of contactLinks) {
                     assert.equal(new URL(href).pathname, contactPath, `contact link changes language: ${href}`);
                 }
-                const imprintUrl = locale === 'de' ? 'https://www.netresearch.de/impressum/' : 'https://www.netresearch.de/en/imprint/';
-                const privacyUrl = locale === 'de' ? 'https://www.netresearch.de/datenschutz/' : 'https://www.netresearch.de/en/privacy-policy/';
+                const imprintUrl = locale === 'de' ? 'https://www.lufox.de/impressum/' : 'https://www.lufox.de/en/imprint/';
+                const privacyUrl = locale === 'de' ? 'https://www.lufox.de/datenschutz/' : 'https://www.lufox.de/en/data-protection/';
                 assert.ok(html.includes(`href="${imprintUrl}" lang="${locale}"`));
                 assert.ok(html.includes(`href="${privacyUrl}" lang="${locale}"`));
                 for (const [, url] of html.matchAll(/(?:href|content)="(https:\/\/pages\.example[^"#]*)"/g)) {
