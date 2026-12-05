@@ -43,7 +43,7 @@ const theme = readFileSync(themePath, 'utf-8');
 const guardedTheme = guardVersionSelector(theme);
 if (guardedTheme !== theme) writeFileSync(themePath, guardedTheme, 'utf-8');
 const stylesheet = join(DOCS, '_resources', 'css', 'docs-accessibility.css');
-const underline = join(DOCS, 'Images', 'netresearch-underline.svg');
+const underline = join(DOCS, 'Images', 'lufox-underline.svg');
 writeFileSync(stylesheet, readFileSync(new URL('./docs-accessibility.css', import.meta.url)), 'utf-8');
 
 // The mobile variant is matched first: its name has the plain name as a prefix,
