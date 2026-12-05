@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-2.0-or-later
-// SPDX-FileCopyrightText: Netresearch DTT GmbH
+// SPDX-FileCopyrightText: Lufox Digital GmbH
 
 /**
  * The hints of nr-llm's rule-set judge (nr-llm ADR-288): the line the chat

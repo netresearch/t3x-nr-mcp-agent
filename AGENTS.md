@@ -1,5 +1,5 @@
 <!-- SPDX-License-Identifier: GPL-2.0-or-later -->
-<!-- SPDX-FileCopyrightText: Netresearch DTT GmbH -->
+<!-- SPDX-FileCopyrightText: Lufox Digital GmbH -->
 <!-- FOR AI AGENTS - Human readability is a side effect, not a goal -->
 <!-- Managed by agent: keep sections and order; edit content, not structure -->
 <!-- Last updated: 2026-08-19 | Last verified: 2026-08-19 -->
@@ -10,7 +10,7 @@
 
 ## Overview
 
-AI Chat for TYPO3 — integrates a conversational AI assistant into the TYPO3 backend via the Model Context Protocol (MCP). Built on [nr-llm](https://github.com/netresearch/t3x-nr-llm).
+AI Chat for TYPO3 — integrates a conversational AI assistant into the TYPO3 backend via the Model Context Protocol (MCP). Built on [nr-llm](https://github.com/lufox-digital/t3x-nr-llm).
 
 > **Proof of concept.** Explores agent-like behavior in the TYPO3 backend. Not production-ready.
 

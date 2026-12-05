@@ -2,7 +2,7 @@
 
 /*
  * SPDX-License-Identifier: GPL-2.0-or-later
- * SPDX-FileCopyrightText: Netresearch DTT GmbH
+ * SPDX-FileCopyrightText: Lufox Digital GmbH
  */
 
 declare(strict_types=1);
@@ -355,7 +355,7 @@ class ChatServiceTest extends TestCase
         $service->processConversation($conversation);
 
         $system = $this->capturedSystemPrompt();
-        self::assertStringContainsString('TYPO3 Backend AI Chat by Netresearch', $system);
+        self::assertStringContainsString('TYPO3 Backend AI Chat by Lufox', $system);
         self::assertStringContainsString('USE the appropriate tool', $system);
         self::assertStringContainsString('Never claim to be ChatGPT', $system);
     }
@@ -1001,7 +1001,7 @@ class ChatServiceTest extends TestCase
         $service->processConversation($conversation);
 
         $system = $this->capturedSystemPrompt();
-        self::assertStringContainsString('TYPO3 Backend AI Chat by Netresearch', $system);
+        self::assertStringContainsString('TYPO3 Backend AI Chat by Lufox', $system);
         self::assertStringContainsString('You are a content editor.', $system);
     }
 
@@ -1082,7 +1082,7 @@ class ChatServiceTest extends TestCase
         self::assertNotFalse($custom);
         self::assertGreaterThan($task, $custom);
         self::assertStringContainsString("<user_instructions>\nOnly custom instructions\n</user_instructions>", $system);
-        self::assertStringContainsString('TYPO3 Backend AI Chat by Netresearch', $system);
+        self::assertStringContainsString('TYPO3 Backend AI Chat by Lufox', $system);
     }
 
     /**

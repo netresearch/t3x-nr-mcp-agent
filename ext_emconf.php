@@ -2,7 +2,7 @@
 
 /*
  * SPDX-License-Identifier: GPL-2.0-or-later
- * SPDX-FileCopyrightText: Netresearch DTT GmbH
+ * SPDX-FileCopyrightText: Lufox Digital GmbH
  */
 
 $EM_CONF[$_EXTKEY] = [
@@ -11,9 +11,9 @@ $EM_CONF[$_EXTKEY] = [
     'category' => 'module',
     'version' => '0.40.0',
     'state' => 'alpha',
-    'author' => 'Netresearch DTT GmbH',
-    'author_email' => 'typo3@netresearch.de',
-    'author_company' => 'Netresearch DTT GmbH',
+    'author' => 'Lufox Digital GmbH',
+    'author_email' => 'typo3@lufox.de',
+    'author_company' => 'Lufox Digital GmbH',
     'constraints' => [
         'depends' => [
             'php' => '8.2.0-8.99.99',

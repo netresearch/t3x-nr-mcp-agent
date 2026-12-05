@@ -1,8 +1,8 @@
 <!-- SPDX-License-Identifier: GPL-2.0-or-later -->
-<!-- SPDX-FileCopyrightText: Netresearch DTT GmbH -->
+<!-- SPDX-FileCopyrightText: Lufox Digital GmbH -->
 # Product page
 
-Published at <https://netresearch.github.io/t3x-nr-mcp-agent/>.
+Published at <https://lufox-digital.github.io/t3x-nr-mcp-agent/>.
 
 | Path | Contents |
 | --- | --- |
@@ -60,7 +60,7 @@ pages, the manifest and the hero's alpha notice read it from there, so promoting
 the project out of alpha is one edit, not a search across files.
 
 `render.mjs` publishes `project-manifest.json` at the site root. The portfolio
-aggregates it into <https://netresearch.github.io/projects.json>, so every
+aggregates it into <https://lufox-digital.github.io/projects.json>, so every
 Lufox page that shows a status for nr-mcp-agent reads it from there.
 
 ## Build gate

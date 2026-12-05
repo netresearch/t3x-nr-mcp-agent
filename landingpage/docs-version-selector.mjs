@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-2.0-or-later
-// SPDX-FileCopyrightText: Netresearch DTT GmbH
+// SPDX-FileCopyrightText: Lufox Digital GmbH
 
 // This prefix identifies the callback emitted by the pinned render-guides
 // image. Refuse an unknown shape rather than editing unrelated vendor code.

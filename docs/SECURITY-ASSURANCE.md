@@ -1,10 +1,10 @@
 <!-- SPDX-License-Identifier: GPL-2.0-or-later -->
-<!-- SPDX-FileCopyrightText: Netresearch DTT GmbH -->
+<!-- SPDX-FileCopyrightText: Lufox Digital GmbH -->
 # Security assurance
 
-This document states what users of `netresearch/nr-mcp-agent` can and cannot expect in terms of security, where the extension's trust boundaries are, and which code and tests counter the weaknesses that matter for it. It describes the code on `main`; when this file and the code disagree, the code wins and this file is corrected. Vulnerabilities are reported as described in the [Netresearch security policy](https://github.com/netresearch/.github/blob/main/SECURITY.md). The component map is in [ARCHITECTURE.md](ARCHITECTURE.md).
+This document states what users of `netresearch/nr-mcp-agent` can and cannot expect in terms of security, where the extension's trust boundaries are, and which code and tests counter the weaknesses that matter for it. It describes the code on `main`; when this file and the code disagree, the code wins and this file is corrected. Vulnerabilities are reported as described in the [Netresearch security policy](https://github.com/lufox-digital/.github/blob/main/SECURITY.md). The component map is in [ARCHITECTURE.md](ARCHITECTURE.md).
 
-The extension is a proof of concept (`README.md`, `ext_emconf.php` state `alpha`). It is not an MCP server and contains no MCP client: MCP clients cannot connect to it. It is a chat for TYPO3 backend users. The model, the tools the model may call, and the MCP servers those tools can come from are provided and configured in [nr-llm](https://github.com/netresearch/t3x-nr-llm) (`Documentation/Developer/AgentLoop.rst`; the stdio MCP client this extension once had was removed in 0.12.0, ADR-014).
+The extension is a proof of concept (`README.md`, `ext_emconf.php` state `alpha`). It is not an MCP server and contains no MCP client: MCP clients cannot connect to it. It is a chat for TYPO3 backend users. The model, the tools the model may call, and the MCP servers those tools can come from are provided and configured in [nr-llm](https://github.com/lufox-digital/t3x-nr-llm) (`Documentation/Developer/AgentLoop.rst`; the stdio MCP client this extension once had was removed in 0.12.0, ADR-014).
 
 ## What the extension does, security-wise
 
@@ -94,7 +94,7 @@ Users cannot expect:
 
 ## Verification
 
-The tests named above run in CI on every pull request (`.github/workflows/ci.yml`, `.github/workflows/js-tests.yml`). PHPStan runs at level 10 with the phpat rules, and Opengrep scans the code; which of its findings block a pull request is set by the organisation's [static analysis rule](https://github.com/netresearch/.github/blob/main/SECURITY.md#static-analysis-sast). The full list of pull-request checks is in [CONTRIBUTING.md](../CONTRIBUTING.md#governance-and-policies). Locally:
+The tests named above run in CI on every pull request (`.github/workflows/ci.yml`, `.github/workflows/js-tests.yml`). PHPStan runs at level 10 with the phpat rules, and Opengrep scans the code; which of its findings block a pull request is set by the organisation's [static analysis rule](https://github.com/lufox-digital/.github/blob/main/SECURITY.md#static-analysis-sast). The full list of pull-request checks is in [CONTRIBUTING.md](../CONTRIBUTING.md#governance-and-policies). Locally:
 
 ```bash
 ./Build/Scripts/runTests.sh -s unit

@@ -1,5 +1,5 @@
 .. SPDX-License-Identifier: GPL-2.0-or-later
-.. SPDX-FileCopyrightText: Netresearch DTT GmbH
+.. SPDX-FileCopyrightText: Lufox Digital GmbH
 
 ..  include:: /Includes.rst.txt
 
@@ -16,7 +16,7 @@ Introduction
     browser-side agents, and custom integrations are far from settled. The
     goal here is to show that it *works*, and to invite feedback from
     anyone thinking about the same problem. If you have thoughts,
-    `open an issue <https://github.com/netresearch/t3x-nr-mcp-agent/issues>`__.
+    `open an issue <https://github.com/lufox-digital/t3x-nr-mcp-agent/issues>`__.
 
 What does it do?
 ================
@@ -133,10 +133,10 @@ Acknowledgments
 
 This extension builds on the work of others:
 
-`nr-llm <https://github.com/netresearch/t3x-nr-llm>`__
-    The Netresearch LLM abstraction layer for TYPO3 that
+`nr-llm <https://github.com/lufox-digital/t3x-nr-llm>`__
+    The Lufox LLM abstraction layer for TYPO3 that
     provides provider-agnostic access to language models.
 
-`nr-vault <https://github.com/netresearch/t3x-nr-vault>`__
+`nr-vault <https://github.com/lufox-digital/t3x-nr-vault>`__
     Secure credential storage for TYPO3, used to protect
     API keys for LLM providers.
