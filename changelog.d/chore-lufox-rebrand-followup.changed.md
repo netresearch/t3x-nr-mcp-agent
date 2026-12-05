@@ -1,0 +1,1 @@
+- The copyright lines in the file headers of tests and test fixtures name Lufox Digital GmbH.

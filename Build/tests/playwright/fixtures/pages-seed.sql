@@ -1,5 +1,5 @@
 -- SPDX-License-Identifier: GPL-2.0-or-later
--- SPDX-FileCopyrightText: Netresearch DTT GmbH
+-- SPDX-FileCopyrightText: Lufox Digital GmbH
 
 -- Two pages for the page tree: a fresh installation has none, and
 -- chat-column.spec.ts selects a page in the tree and checks that the chat
