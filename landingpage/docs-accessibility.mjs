@@ -46,7 +46,7 @@ function focusableScrollRegions(markup) {
 function decorativeUnderline(markup, href) {
   return markup.replace(/<img\b[^>]*>/gi, (tag) => {
     const source = tag.match(/\bsrc=(["'])([^"']*)\1/i);
-    if (!source || !/^(?:\.\.\/)*Images\/netresearch-underline\.svg$/.test(source[2])) return tag;
+    if (!source || !/^(?:\.\.\/)*Images\/lufox-underline\.svg$/.test(source[2])) return tag;
     // The pinned renderer turns empty :alt: into "1", and its singlepage image
     // path omits the parent segment. Correct only this owned decorative asset.
     const image = tag.replace(source[0], `src="${href}"`)
@@ -55,7 +55,7 @@ function decorativeUnderline(markup, href) {
   });
 }
 
-export function prepareDocsHtml(markup, stylesheet, underline = 'Images/netresearch-underline.svg') {
+export function prepareDocsHtml(markup, stylesheet, underline = 'Images/lufox-underline.svg') {
   for (const [start, end] of navigationRanges(markup).reverse()) {
     const navigation = markup.slice(start, end).replace(/<(?:ul|li)\b[^>]*>/gi,
       (tag) => tag.replace(/\srole=(["'])(?:menubar|menuitem)\1/gi, ''));

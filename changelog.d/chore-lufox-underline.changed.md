@@ -1,0 +1,1 @@
+- The heading underline of the manual is `lufox-underline.svg` in the Lufox blue `#2563EB`; it replaces the teal `netresearch-underline.svg`.

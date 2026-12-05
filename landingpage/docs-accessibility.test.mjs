@@ -50,12 +50,12 @@ test('existing responsive table wrappers become named keyboard regions without c
 });
 
 test('the owned underline has a correct singlepage path and an actually empty alternative text', () => {
-  const markup = '<head></head><img src="Images/netresearch-underline.svg" width="200px" alt="1" class="no-border"/>';
-  const result = prepareDocsHtml(markup, '../_resources/css/docs-accessibility.css', '../Images/netresearch-underline.svg');
-  assert.match(result, /src="\.\.\/Images\/netresearch-underline\.svg"/);
+  const markup = '<head></head><img src="Images/lufox-underline.svg" width="200px" alt="1" class="no-border"/>';
+  const result = prepareDocsHtml(markup, '../_resources/css/docs-accessibility.css', '../Images/lufox-underline.svg');
+  assert.match(result, /src="\.\.\/Images\/lufox-underline\.svg"/);
   assert.match(result, /alt=""/);
   assert.match(result, /width="200px"/);
-  assert.equal(prepareDocsHtml(result, '../_resources/css/docs-accessibility.css', '../Images/netresearch-underline.svg'), result);
+  assert.equal(prepareDocsHtml(result, '../_resources/css/docs-accessibility.css', '../Images/lufox-underline.svg'), result);
 });
 
 test('other image alternatives and paths remain unchanged', () => {
@@ -66,7 +66,7 @@ test('other image alternatives and paths remain unchanged', () => {
 
 test('multiple spaces and line breaks before owned attributes preserve navigation and image semantics', () => {
   const gap = ' \n\t'.repeat(1024);
-  const markup = `<head></head><div class="main_menu"><ul${gap}role="menubar"><li${gap}role='menuitem'><a href="Chapter.html">Chapter</a></li></ul></div><img src="Images/netresearch-underline.svg"${gap}alt='1' class="no-border">`;
+  const markup = `<head></head><div class="main_menu"><ul${gap}role="menubar"><li${gap}role='menuitem'><a href="Chapter.html">Chapter</a></li></ul></div><img src="Images/lufox-underline.svg"${gap}alt='1' class="no-border">`;
   const once = prepareDocsHtml(markup, 'docs.css');
   assert.doesNotMatch(once, /role=["'](?:menubar|menuitem)["']/);
   assert.match(once, /href="Chapter.html"/);
@@ -77,7 +77,7 @@ test('multiple spaces and line breaks before owned attributes preserve navigatio
 test('long whitespace without target attributes remains intact', () => {
   const gap = ' '.repeat(16_384);
   const navigation = `<div class="main_menu"><ul${gap}class="menu-level-1"><li${gap}class="active"><a href="Chapter.html">Chapter</a></li></ul></div>`;
-  const once = prepareDocsHtml(`<head></head>${navigation}<img src="Images/netresearch-underline.svg"${gap}class="no-border">`, 'docs.css');
+  const once = prepareDocsHtml(`<head></head>${navigation}<img src="Images/lufox-underline.svg"${gap}class="no-border">`, 'docs.css');
   assert.ok(once.includes(navigation));
   assert.match(once, /class="no-border" alt=""/);
   assert.equal(prepareDocsHtml(once, 'docs.css'), once);
