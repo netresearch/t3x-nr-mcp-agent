@@ -8,4 +8,8 @@
 set -euo pipefail
 
 cp /var/www/nr_mcp_agent/.ddev/web-build/landing-index.html /var/www/html/index.html
+cp /var/www/nr_mcp_agent/.ddev/web-build/lufox_horizontal_schwarz-blau.svg \
+   /var/www/nr_mcp_agent/.ddev/web-build/lufox_horizontal_blau-weiss.svg \
+   /var/www/nr_mcp_agent/.ddev/web-build/lufox_kopf_blau-favicon.svg \
+   /var/www/html/
 echo "Landing page copied to /var/www/html/index.html"
