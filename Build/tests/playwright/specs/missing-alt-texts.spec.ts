@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-2.0-or-later
-// SPDX-FileCopyrightText: Netresearch DTT GmbH
+// SPDX-FileCopyrightText: Lufox Digital GmbH
 
 import { FrameLocator, Locator, Page } from '@playwright/test';
 import { test, expect, waitForBackend, dashboardWidgetsLoaded, markModuleFrame, moduleFrameLoaded } from '../fixtures/backend';

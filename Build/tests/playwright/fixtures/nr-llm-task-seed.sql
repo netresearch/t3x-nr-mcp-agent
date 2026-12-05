@@ -1,5 +1,5 @@
 -- SPDX-License-Identifier: GPL-2.0-or-later
--- SPDX-FileCopyrightText: Netresearch DTT GmbH
+-- SPDX-FileCopyrightText: Lufox Digital GmbH
 
 -- The smallest nr-llm chain the chat panel runs on: Provider -> Model ->
 -- Configuration -> Task. Loaded by ../seed-and-test.sh for the `configured`
