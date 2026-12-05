@@ -13,7 +13,7 @@ RST documentation rendered on docs.typo3.org via `guides.xml`. Structure: `Intro
 
 - Local render: `make docs` (runs the `ghcr.io/typo3-documentation/render-guides` container; needs Docker)
 - CI render: `.github/workflows/docs.yml` calls the shared `netresearch/typo3-ci-workflows` docs reusable — it runs only when `Documentation/**` or the workflow file changes
-- **No symlinks inside `Documentation/`** — the TYPO3 docs renderer (Flysystem) aborts on symbolic links; that is why `Documentation/CLAUDE.md` is a regular file, not a symlink
+- **No symlinks inside `Documentation/`** — the TYPO3 docs renderer (Flysystem) aborts on symbolic links
 
 ## Build
 
