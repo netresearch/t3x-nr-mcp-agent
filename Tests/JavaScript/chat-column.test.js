@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-2.0-or-later
-// SPDX-FileCopyrightText: Netresearch DTT GmbH
+// SPDX-FileCopyrightText: Lufox Digital GmbH
 
 /**
  * The chat as a column beside the page tree (ADR-024).

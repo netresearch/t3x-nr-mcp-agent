@@ -1,5 +1,5 @@
 .. SPDX-License-Identifier: GPL-2.0-or-later
-.. SPDX-FileCopyrightText: Netresearch DTT GmbH
+.. SPDX-FileCopyrightText: Lufox Digital GmbH
 
 ..  include:: /Includes.rst.txt
 
@@ -14,12 +14,12 @@ Requirements
 *   PHP 8.2+
 *   EXT:filelist (``typo3/cms-filelist``) -- the file picker
     uses its element browser
-*   `netresearch/nr-llm <https://github.com/netresearch/
+*   `netresearch/nr-llm <https://github.com/lufox-digital/
     t3x-nr-llm>`__ (^0.45.0 || ^0.46.0 || ^0.47.0 || ^0.48.0 || ^0.49.0 || ^0.50.0 || ^0.51.0 || ^0.52.0 || ^0.53.0 || ^0.54.0 || ^0.55.0) -- LLM abstraction layer
 
 Optional:
 
-*   `netresearch/nr-vault <https://github.com/netresearch/
+*   `netresearch/nr-vault <https://github.com/lufox-digital/
     t3x-nr-vault>`__ (^0.16.0 || ^1.1) -- for secure API key storage
 
 Quick start
@@ -151,7 +151,7 @@ development:
 
 ..  code-block:: bash
 
-    git clone https://github.com/netresearch/t3x-nr-mcp-agent.git
+    git clone https://github.com/lufox-digital/t3x-nr-mcp-agent.git
     cd t3x-nr-mcp-agent
     ddev start
     ddev composer install

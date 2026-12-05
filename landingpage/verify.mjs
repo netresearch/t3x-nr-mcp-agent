@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-2.0-or-later
-// SPDX-FileCopyrightText: Netresearch DTT GmbH
+// SPDX-FileCopyrightText: Lufox Digital GmbH
 
 /**
  * Build gate for the product page.
@@ -23,12 +23,12 @@ const output = resolve(root, '.Build/site');
 const headerSymbol = await readFile(resolve(output, 'assets/site-shell/lufox-symbol-only.svg')).catch(() => Buffer.alloc(0));
 
 // Trusted deployment configuration, independent of the rendered canonical.
-const deploymentOrigin = process.env.PAGES_ORIGIN || 'https://netresearch.github.io';
+const deploymentOrigin = process.env.PAGES_ORIGIN || 'https://lufox-digital.github.io';
 const configuredBase = (process.env.PAGES_BASE_PATH ?? '/').split('/').filter(Boolean).join('/');
 const configuredPath = configuredBase ? `${configuredBase}/` : '/';
 const recoveryRoot = process.env.PAGES_ORIGIN
     ? new URL(configuredPath, `${new URL(deploymentOrigin).origin}/`).href
-    : 'https://netresearch.github.io/t3x-nr-mcp-agent/';
+    : 'https://lufox-digital.github.io/t3x-nr-mcp-agent/';
 
 const errors = [];
 const fail = (message) => errors.push(message);

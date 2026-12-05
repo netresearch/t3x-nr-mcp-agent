@@ -1,5 +1,5 @@
 .. SPDX-License-Identifier: GPL-2.0-or-later
-.. SPDX-FileCopyrightText: Netresearch DTT GmbH
+.. SPDX-FileCopyrightText: Lufox Digital GmbH
 
 ..  include:: /Includes.rst.txt
 
@@ -25,7 +25,7 @@ AI Chat
     en
 
 :Author:
-    Netresearch DTT GmbH
+    Lufox Digital GmbH
 
 :License:
     This document is published under the
@@ -39,7 +39,7 @@ AI Chat
 
 AI Chat integrates a conversational AI assistant into the
 TYPO3 backend. It runs on the agent runtime of `nr-llm
-<https://github.com/netresearch/t3x-nr-llm>`__ and works
+<https://github.com/lufox-digital/t3x-nr-llm>`__ and works
 through the tools nr-llm registers: its builtin set, plus
 any `Model Context Protocol (MCP)
 <https://modelcontextprotocol.io/>`__ server configured
@@ -96,14 +96,14 @@ Getting started
     Developer/Index
     Changelog
 
-..  card:: [n] A Netresearch extension
+..  card:: [n] A Lufox extension
 
     ..  image:: /Images/netresearch-underline.svg
         :alt:
         :width: 120px
         :class: no-border
 
-    Developed and maintained by Netresearch DTT GmbH.
+    Developed and maintained by Lufox Digital GmbH.
 
-    ..  card-footer:: `netresearch.de <https://www.netresearch.de/>`__
+    ..  card-footer:: `lufox.de <https://www.lufox.de/>`__
         :button-style: btn btn-secondary stretched-link

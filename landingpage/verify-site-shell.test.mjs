@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-2.0-or-later
-// SPDX-FileCopyrightText: Netresearch DTT GmbH
+// SPDX-FileCopyrightText: Lufox Digital GmbH
 import {test} from 'node:test';
 import assert from 'node:assert/strict';
 import {readFileSync} from 'node:fs';
@@ -191,8 +191,8 @@ test('logo gate rejects duplicates, wrong company targets and altered assets', (
 });
 
 for (const [lang, expected] of Object.entries({
-    en: ['https://netresearch.github.io/', 'https://netresearch.github.io/projects/', 'https://netresearch.github.io/modularer-ki-stack-page/en/', 'https://netresearch.github.io/claude-code-marketplace/en/', 'https://netresearch.github.io/maint/'],
-    de: ['https://netresearch.github.io/de/', 'https://netresearch.github.io/de/projekte/', 'https://netresearch.github.io/modularer-ki-stack-page/', 'https://netresearch.github.io/claude-code-marketplace/de/', 'https://netresearch.github.io/maint/de/'],
+    en: ['https://lufox-digital.github.io/', 'https://lufox-digital.github.io/projects/', 'https://lufox-digital.github.io/modularer-ki-stack-page/en/', 'https://lufox-digital.github.io/claude-code-marketplace/en/', 'https://lufox-digital.github.io/maint/'],
+    de: ['https://lufox-digital.github.io/de/', 'https://lufox-digital.github.io/de/projekte/', 'https://lufox-digital.github.io/modularer-ki-stack-page/', 'https://lufox-digital.github.io/claude-code-marketplace/de/', 'https://lufox-digital.github.io/maint/de/'],
 })) {
     test(`desktop and mobile family navigation retain every ${lang} destination`, () => {
         const markup = renderSiteHeader({lang, assetBase: 'assets/site-shell', languageUrls: {en: './', de: 'de/'}, active: null, contactHref: 'https://www.lufox.de/kontakt/'});

@@ -1,5 +1,5 @@
 # SPDX-License-Identifier: GPL-2.0-or-later
-# SPDX-FileCopyrightText: Netresearch DTT GmbH
+# SPDX-FileCopyrightText: Lufox Digital GmbH
 
 # cat=basic/llm; type=int; label=nr-llm Task UID (reference to a configured nr-llm Task record)
 llmTaskUid = 0

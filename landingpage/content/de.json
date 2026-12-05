@@ -216,7 +216,7 @@
       }
     ],
     "linkLabel": "nr-llm – die KI-Control-Plane",
-    "linkHref": "https://netresearch.github.io/t3x-nr-llm/de/"
+    "linkHref": "https://lufox-digital.github.io/t3x-nr-llm/de/"
   },
   "security": {
     "heading": "Sicherheit",
@@ -260,19 +260,19 @@
         "title": "Quellcode",
         "body": "Öffentlich, mit Release-Verlauf und Änderungsprotokoll.",
         "label": "Repository",
-        "href": "https://github.com/netresearch/t3x-nr-mcp-agent"
+        "href": "https://github.com/lufox-digital/t3x-nr-mcp-agent"
       },
       {
         "title": "Technische Dokumentation",
         "body": "Installation, Konfiguration, MCP-Server-Einrichtung, Werkzeugverträge und Entwicklerreferenz.",
         "label": "Dokumentation",
-        "href": "https://netresearch.github.io/t3x-nr-mcp-agent/docs/"
+        "href": "https://lufox-digital.github.io/t3x-nr-mcp-agent/docs/"
       },
       {
         "title": "Releases",
         "body": "Jeder Release mit seinen Notizen, damit eine Verhaltensänderung einer Version zuzuordnen ist.",
         "label": "Releases",
-        "href": "https://github.com/netresearch/t3x-nr-mcp-agent/releases"
+        "href": "https://github.com/lufox-digital/t3x-nr-mcp-agent/releases"
       }
     ],
     "limitsHeading": "Was nicht behauptet wird",

@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-2.0-or-later
-// SPDX-FileCopyrightText: Netresearch DTT GmbH
+// SPDX-FileCopyrightText: Lufox Digital GmbH
 import {test} from 'node:test';
 import assert from 'node:assert/strict';
 import {cp, mkdir, mkdtemp, readFile, rm} from 'node:fs/promises';

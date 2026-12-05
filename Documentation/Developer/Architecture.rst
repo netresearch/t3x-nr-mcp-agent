@@ -1,5 +1,5 @@
 .. SPDX-License-Identifier: GPL-2.0-or-later
-.. SPDX-FileCopyrightText: Netresearch DTT GmbH
+.. SPDX-FileCopyrightText: Lufox Digital GmbH
 
 ..  include:: /Includes.rst.txt
 
@@ -211,7 +211,7 @@ The system prompt is composed in this order:
 
 1.  **Identity / behaviour contract** -- Always prepended. A
     fixed block establishes that the assistant is the
-    Netresearch TYPO3 Backend AI Chat, steers it to use its
+    Lufox TYPO3 Backend AI Chat, steers it to use its
     tools instead of asking the user to paste data, forbids
     it from claiming to be ChatGPT/OpenAI, and defers the
     answer language to the user context (step 5). This holds

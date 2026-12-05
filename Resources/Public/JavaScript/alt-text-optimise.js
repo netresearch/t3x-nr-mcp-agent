@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-2.0-or-later
-// SPDX-FileCopyrightText: Netresearch DTT GmbH
+// SPDX-FileCopyrightText: Lufox Digital GmbH
 
 import {findPanel} from '@netresearch/nr-mcp-agent/chat-panel-registry.js';
 import {format} from '@netresearch/nr-mcp-agent/text-format.js';

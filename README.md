@@ -1,15 +1,15 @@
 <!-- SPDX-License-Identifier: GPL-2.0-or-later -->
-<!-- SPDX-FileCopyrightText: Netresearch DTT GmbH -->
+<!-- SPDX-FileCopyrightText: Lufox Digital GmbH -->
 # AI Chat for TYPO3
 
-[![CI](https://github.com/netresearch/t3x-nr-mcp-agent/actions/workflows/ci.yml/badge.svg)](https://github.com/netresearch/t3x-nr-mcp-agent/actions)
+[![CI](https://github.com/lufox-digital/t3x-nr-mcp-agent/actions/workflows/ci.yml/badge.svg)](https://github.com/lufox-digital/t3x-nr-mcp-agent/actions)
 <!-- [![Latest Stable Version](https://poser.pugx.org/netresearch/nr-mcp-agent/v)](https://packagist.org/packages/netresearch/nr-mcp-agent) -->
 
 > [!NOTE]
-> **Proof of concept.** This extension explores a concrete question: is agent-like behavior possible within the TYPO3 backend? It is not intended to answer whether this is the right architectural approach — the space is moving fast, and the tradeoffs between MCP, tool-calling, browser-side agents, and custom integrations are far from settled. The goal here is to show that it *works*, and to invite feedback from anyone thinking about the same problem. If you have thoughts, [open an issue](https://github.com/netresearch/t3x-nr-mcp-agent/issues).
+> **Proof of concept.** This extension explores a concrete question: is agent-like behavior possible within the TYPO3 backend? It is not intended to answer whether this is the right architectural approach — the space is moving fast, and the tradeoffs between MCP, tool-calling, browser-side agents, and custom integrations are far from settled. The goal here is to show that it *works*, and to invite feedback from anyone thinking about the same problem. If you have thoughts, [open an issue](https://github.com/lufox-digital/t3x-nr-mcp-agent/issues).
 
 AI Chat integrates a conversational AI assistant into the TYPO3 backend. It runs on
-[nr-llm](https://github.com/netresearch/t3x-nr-llm)'s agent runtime and works through the
+[nr-llm](https://github.com/lufox-digital/t3x-nr-llm)'s agent runtime and works through the
 tools nr-llm registers: its builtin set, plus any
 [Model Context Protocol (MCP)](https://modelcontextprotocol.io/) server configured there.
 Backend users manage content through natural language.
@@ -99,7 +99,7 @@ The chat opens from the chat icon in the top bar; the module **AI > AI Chat** sh
 ## DDEV Development
 
 ```bash
-git clone https://github.com/netresearch/t3x-nr-mcp-agent.git
+git clone https://github.com/lufox-digital/t3x-nr-mcp-agent.git
 cd t3x-nr-mcp-agent
 ddev start
 ddev composer install
@@ -162,14 +162,14 @@ Architectural decisions are documented as ADRs in [Documentation/Developer/ADR/]
 
 ## Acknowledgments
 
-- **[nr-llm](https://github.com/netresearch/t3x-nr-llm)** -- The Netresearch
+- **[nr-llm](https://github.com/lufox-digital/t3x-nr-llm)** -- The Lufox
   LLM abstraction layer for TYPO3.
-- **[nr-vault](https://github.com/netresearch/t3x-nr-vault)** -- Secure
+- **[nr-vault](https://github.com/lufox-digital/t3x-nr-vault)** -- Secure
   credential storage for TYPO3.
 
 ## Security
 
-What the extension protects and what it does not, its trust boundaries and the checks behind them: [docs/SECURITY-ASSURANCE.md](docs/SECURITY-ASSURANCE.md). Report vulnerabilities as described in the [Netresearch security policy](https://github.com/netresearch/.github/blob/main/SECURITY.md), not in public issues.
+What the extension protects and what it does not, its trust boundaries and the checks behind them: [docs/SECURITY-ASSURANCE.md](docs/SECURITY-ASSURANCE.md). Report vulnerabilities as described in the [Lufox security policy](https://github.com/lufox-digital/.github/blob/main/SECURITY.md), not in public issues.
 
 ## License
 

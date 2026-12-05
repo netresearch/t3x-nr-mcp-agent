@@ -1,8 +1,8 @@
 <!-- SPDX-License-Identifier: GPL-2.0-or-later -->
-<!-- SPDX-FileCopyrightText: Netresearch DTT GmbH -->
+<!-- SPDX-FileCopyrightText: Lufox Digital GmbH -->
 # Roadmap
 
-This file takes precedence over the [organisation roadmap](https://github.com/netresearch/.github/blob/main/ROADMAP.md) for this repository.
+This file takes precedence over the [organisation roadmap](https://github.com/lufox-digital/.github/blob/main/ROADMAP.md) for this repository.
 
 ## Status
 
