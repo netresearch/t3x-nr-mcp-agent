@@ -1,5 +1,5 @@
 -- SPDX-License-Identifier: GPL-2.0-or-later
--- SPDX-FileCopyrightText: Netresearch DTT GmbH
+-- SPDX-FileCopyrightText: Lufox Digital GmbH
 
 -- The list "Fehlende Alt-Texte" and its two dashboard entries, for
 -- missing-alt-texts.spec.ts. Loaded by ../seed-and-test.sh for the

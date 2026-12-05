@@ -1,5 +1,5 @@
 -- SPDX-License-Identifier: GPL-2.0-or-later
--- SPDX-FileCopyrightText: Netresearch DTT GmbH
+-- SPDX-FileCopyrightText: Lufox Digital GmbH
 
 -- Conversations of the admin user that wait for an approval, for
 -- editor-journey.spec.ts. Loaded by ../seed-and-test.sh for the `configured`

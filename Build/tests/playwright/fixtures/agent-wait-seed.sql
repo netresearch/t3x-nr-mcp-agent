@@ -1,5 +1,5 @@
 -- SPDX-License-Identifier: GPL-2.0-or-later
--- SPDX-FileCopyrightText: Netresearch DTT GmbH
+-- SPDX-FileCopyrightText: Lufox Digital GmbH
 
 -- Two conversations of the admin user whose runs handed a step to a remote
 -- agent (nr-llm ADR-281). Loaded by ../seed-and-test.sh for the `configured`

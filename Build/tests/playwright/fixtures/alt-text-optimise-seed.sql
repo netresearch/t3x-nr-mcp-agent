@@ -1,5 +1,5 @@
 -- SPDX-License-Identifier: GPL-2.0-or-later
--- SPDX-FileCopyrightText: Netresearch DTT GmbH
+-- SPDX-FileCopyrightText: Lufox Digital GmbH
 
 -- "Optimieren" in the chat (ADR-026), for alt-text-optimise.spec.ts. Loaded by
 -- ../seed-and-test.sh for the `configured` E2E variant, after
